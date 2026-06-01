@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Eric Sim | Institute of Life - Executive Coaching</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=Hanken+Grotesk:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-lowest": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "on-primary-fixed": "#3b0900",
+                    "secondary-fixed": "#dde4e3",
+                    "on-tertiary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "on-primary-fixed-variant": "#862201",
+                    "inverse-on-surface": "#f3f0ef",
+                    "tertiary-fixed": "#e3e4cd",
+                    "on-tertiary-fixed-variant": "#464837",
+                    "tertiary": "#5b5d4c",
+                    "on-background": "#1c1b1b",
+                    "inverse-primary": "#ffb5a0",
+                    "surface-container-high": "#ebe7e7",
+                    "on-primary-container": "#fffbff",
+                    "secondary": "#596060",
+                    "on-surface-variant": "#58423c",
+                    "background": "#fcf9f8",
+                    "on-tertiary-container": "#fdfee7",
+                    "outline-variant": "#dfc0b7",
+                    "on-secondary-container": "#5d6464",
+                    "primary": "#a43716",
+                    "error": "#ba1a1a",
+                    "primary-fixed": "#ffdbd1",
+                    "surface-bright": "#fcf9f8",
+                    "secondary-fixed-dim": "#c1c8c7",
+                    "secondary-container": "#dae1e1",
+                    "surface-variant": "#e5e2e1",
+                    "primary-container": "#c54f2c",
+                    "surface": "#fcf9f8",
+                    "on-secondary-fixed": "#161d1d",
+                    "on-primary": "#ffffff",
+                    "muted-grey": "#6B7280",
+                    "on-tertiary-fixed": "#1b1d0f",
+                    "on-secondary-fixed-variant": "#414848",
+                    "surface-container-low": "#f6f3f2",
+                    "surface-dim": "#dcd9d9",
+                    "on-secondary": "#ffffff",
+                    "inverse-surface": "#313030",
+                    "surface-container": "#f0edec",
+                    "surface-tint": "#a73918",
+                    "slate-charcoal": "#2C3333",
+                    "paper-white": "#FDFDFD",
+                    "error-container": "#ffdad6",
+                    "tertiary-fixed-dim": "#c7c8b2",
+                    "outline": "#8b711e6a",
+                    "surface-container-highest": "#e5e2e1",
+                    "on-surface": "#1c1b1b",
+                    "burnt-orange": "#D95D39",
+                    "tertiary-container": "#747663",
+                    "primary-fixed-dim": "#ffb5a0"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "margin-desktop": "80px",
+                    "base": "8px",
+                    "gutter": "24px",
+                    "margin-mobile": "20px",
+                    "section-gap": "120px",
+                    "content-gap": "32px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Playfair Display"],
+                    "label-caps": ["Hanken Grotesk"],
+                    "body-lg": ["Hanken Grotesk"],
+                    "headline-lg-mobile": ["Playfair Display"],
+                    "body-md": ["Hanken Grotesk"],
+                    "headline-lg": ["Playfair Display"],
+                    "display-xl": ["Playfair Display"]
+            },
+            "fontSize": {
+                    "headline-md": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-lg": ["48px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "display-xl": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .perspective-1000 { perspective: 1000px; }
+      .stagger-in > * { opacity: 0; transform: translateY(20px); transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+      .stagger-in.visible > * { opacity: 1; transform: translateY(0); }
+      .stagger-in.visible > *:nth-child(2) { transition-delay: 0.1s; }
+      .stagger-in.visible > *:nth-child(3) { transition-delay: 0.2s; }
+      .stagger-in.visible > *:nth-child(4) { transition-delay: 0.3s; }
+
+      /* Scroll reveal */
+      .reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.7s cubic-bezier(0.16,1,0.3,1), transform 0.7s cubic-bezier(0.16,1,0.3,1); }
+      .reveal.visible { opacity: 1; transform: translateY(0); }
+      .reveal-left { opacity: 0; transform: translateX(-32px); transition: opacity 0.7s cubic-bezier(0.16,1,0.3,1), transform 0.7s cubic-bezier(0.16,1,0.3,1); }
+      .reveal-left.visible { opacity: 1; transform: translateX(0); }
+      .reveal-right { opacity: 0; transform: translateX(32px); transition: opacity 0.7s cubic-bezier(0.16,1,0.3,1), transform 0.7s cubic-bezier(0.16,1,0.3,1); }
+      .reveal-right.visible { opacity: 1; transform: translateX(0); }
+      .reveal-delay-1 { transition-delay: 0.1s; }
+      .reveal-delay-2 { transition-delay: 0.2s; }
+      .reveal-delay-3 { transition-delay: 0.3s; }
+
+      /* Bloomberg ticker */
+      .ticker-wrap { background: #0d0d0d; border-top: 2px solid #D95D39; border-bottom: 2px solid #D95D39; overflow: hidden; position: relative; }
+      .ticker-wrap::before, .ticker-wrap::after { content: ''; position: absolute; top: 0; bottom: 0; width: 80px; z-index: 2; pointer-events: none; }
+      .ticker-wrap::before { left: 0; background: linear-gradient(to right, #0d0d0d, transparent); }
+      .ticker-wrap::after { right: 0; background: linear-gradient(to left, #0d0d0d, transparent); }
+      .marquee-track { display: flex; width: max-content; animation: marquee 18s linear infinite; align-items: center; }
+      .marquee-track:hover { animation-play-state: paused; }
+      @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+      .ticker-label { font-family: 'Hanken Grotesk', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.15em; color: #D95D39; background: #D95D39; color: #0d0d0d; padding: 0 12px; height: 100%; display: flex; align-items: center; position: absolute; left: 0; top: 0; bottom: 0; z-index: 3; white-space: nowrap; }
+      .ticker-item { font-family: 'Courier New', monospace; font-size: 13px; font-weight: 700; color: #e8e0d4; letter-spacing: 0.08em; white-space: nowrap; padding: 0 28px; display: flex; align-items: center; gap: 8px; }
+      .ticker-item .up { color: #4ade80; font-size: 10px; }
+      .ticker-divider { color: #333; font-size: 18px; }
+
+      /* Reviews carousel */
+      .reviews-carousel { overflow: hidden; position: relative; }
+      .reviews-track { display: flex; transition: transform 0.6s cubic-bezier(0.16,1,0.3,1); }
+      .review-slide { flex: 0 0 50%; box-sizing: border-box; padding: 0 16px; }
+      @media (max-width: 768px) { .review-slide { flex: 0 0 100%; } }
+    </style>
+</head>
+<body class="bg-paper-white text-slate-charcoal font-body-md selection:bg-burnt-orange/20">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-paper-white dark:bg-slate-charcoal shadow-sm transition-all duration-300 ease-in-out" id="top-nav">
+<div class="flex justify-between items-center max-w-[1200px] mx-auto px-gutter h-20">
+<a class="font-headline-md text-headline-md font-bold text-slate-charcoal dark:text-paper-white flex items-center gap-2" href="#">
+                ERIC SIM
+            </a>
+<div class="hidden md:flex items-center gap-8 font-body-md text-body-md">
+<a class="text-burnt-orange font-bold border-b-2 border-burnt-orange pb-1" href="#about">About</a>
+<a class="text-secondary hover:text-burnt-orange transition-colors" href="#book">The Book</a>
+<a class="text-secondary hover:text-burnt-orange transition-colors" href="#linkedin">LinkedIn</a>
+<a class="text-secondary hover:text-burnt-orange transition-colors" href="#media">Media</a>
+<a class="bg-burnt-orange text-white px-6 py-2 rounded shadow-sm hover:brightness-110 transition-all font-semibold" href="#contact">Get Started</a>
+</div>
+<button class="md:hidden text-slate-charcoal">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</nav>
+<!-- Hero Section -->
+<header class="relative pt-20 overflow-hidden bg-surface">
+<div class="max-w-[1200px] mx-auto px-gutter grid lg:grid-cols-2 gap-12 items-center min-h-[85vh]">
+<div class="z-10 py-12 lg:py-24 stagger-in visible">
+<span class="font-label-caps text-label-caps text-burnt-orange tracking-widest mb-4 block uppercase">The Path to Success</span>
+<h1 class="font-display-xl text-display-xl mb-6 leading-tight">
+                    The <span class="text-burnt-orange">small actions</span> you take today can put you on the path to big career success tomorrow.
+                </h1>
+<div class="space-y-4 font-body-lg text-body-lg text-secondary mb-10 max-w-lg">
+<p class="">Hi, I am Eric Sim.</p>
+<p class="">Lacking social skills, I performed poorly in my first job as an FX salesperson. Some years later, I was able to use my Managing Director experience at UBS Investment Bank to become an Adjunct Associate Professor to teach finance.</p>
+</div>
+<div class="flex flex-wrap gap-4">
+<a class="px-8 py-4 bg-burnt-orange text-white font-bold rounded shadow-lg shadow-burnt-orange/20 hover:-translate-y-1 transition-transform" href="#contact">Get Started</a>
+<a class="px-8 py-4 border border-slate-charcoal text-slate-charcoal font-bold rounded hover:bg-slate-charcoal hover:text-white transition-all" href="#about">Learn More</a>
+</div>
+</div>
+<div class="relative flex justify-center lg:justify-end">
+<div class="relative w-full max-w-[500px]">
+<div class="absolute inset-0 bg-burnt-orange rounded-full mix-blend-multiply opacity-10 -translate-x-10 translate-y-10"></div>
+<img alt="Eric Sim" class="relative z-10 w-full object-cover rounded shadow-2xl transition-all duration-700" src="https://lh3.googleusercontent.com/aida/ADBb0uhQx_QrPbNPDXFBDM7m3Nhs4BJbUBa8QXi1KjK5U5UPpEg1dV55Ai35f7IK9OwtaDPqj8wZzdxYwtudjzyixC83MKVpajrK1BHrk1c7AkAd65U9Zn7Oc0BOwEkK44o0fuSbPdfxIpPP-qKGyfwYOnYgJiUlyphTE_gLWI3pavyaJzegXw07JndoRt33ur-yklBUJviK14gzJ33b75jf5afPQ133crFlG4TkaUkWMwNCM4JdCDnx-fT-Pg"/>
+<div class="absolute -bottom-6 -left-6 bg-paper-white p-6 rounded shadow-xl z-20 border-l-4 border-burnt-orange">
+<p class="font-headline-md text-headline-md mb-1">2M+</p>
+<p class="font-label-caps text-label-caps text-secondary">LinkedIn Followers</p>
+</div>
+</div>
+</div>
+</div>
+</header>
+<!-- Authority Banner — Bloomberg Ticker -->
+<div class="ticker-wrap py-3 relative">
+  <span class="ticker-label">AS SEEN IN</span>
+  <div class="overflow-hidden pl-32">
+    <div class="marquee-track">
+      <!-- set 1 -->
+      <span class="ticker-item">SCMP <span class="up">▲</span></span><span class="ticker-divider">|</span>
+      <span class="ticker-item">SERVICENOW <span class="up">▲</span></span><span class="ticker-divider">|</span>
+      <span class="ticker-item">CFA INSTITUTE <span class="up">▲</span></span><span class="ticker-divider">|</span>
+      <span class="ticker-item">UBS <span class="up">▲</span></span><span class="ticker-divider">|</span>
+      <span class="ticker-item">HARVARD <span class="up">▲</span></span><span class="ticker-divider">|</span>
+      <span class="ticker-item">TEDX <span class="up">▲</span></span><span class="ticker-divider">|</span>
+      <span class="ticker-item">2M+ FOLLOWERS <span class="up">▲</span></span><span class="ticker-divider">|</span>
+      <!-- set 2 (seamless duplicate) -->
+      <span class="ticker-item">SCMP <span class="up">▲</span></span><span class="ticker-divider">|</span>
+      <span class="ticker-item">SERVICENOW <span class="up">▲</span></span><span class="ticker-divider">|</span>
+      <span class="ticker-item">CFA INSTITUTE <span class="up">▲</span></span><span class="ticker-divider">|</span>
+      <span class="ticker-item">UBS <span class="up">▲</span></span><span class="ticker-divider">|</span>
+      <span class="ticker-item">HARVARD <span class="up">▲</span></span><span class="ticker-divider">|</span>
+      <span class="ticker-item">TEDX <span class="up">▲</span></span><span class="ticker-divider">|</span>
+      <span class="ticker-item">2M+ FOLLOWERS <span class="up">▲</span></span><span class="ticker-divider">|</span>
+    </div>
+  </div>
+</div>
+<!-- Book Section (Priority) -->
+<section class="py-section-gap overflow-hidden bg-surface-container-lowest" id="book">
+<div class="max-w-[1200px] mx-auto px-gutter">
+<div class="bg-surface p-12 lg:p-24 rounded-2xl flex flex-col lg:flex-row items-center gap-16 border border-surface-container-high reveal">
+<div class="lg:w-2/5 reveal-left">
+<div class="relative group">
+<img alt="Small Actions Book" class="w-full h-auto drop-shadow-2xl transform group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida/ADBb0uhBL4dMbZgvxPlWbfjz9dV1AcURa3wTZu1kv7VLoq4SLyMP-c0LDYJ1mm8xu3NMILlwc2CMOXz95sygjwCcXTqAfen1Od7RYFq111CalEH7VUIUl0ge8HHluHYh9ee8pbIvJoa4tPB_3MMirk5r6enBVW-wPe-cF17FUs_DSge1EYEOtdduxeLEugWUG7c2p2br5cfErLesjfBtVgYIbpszm-wGIpJAmTpLwXlbmPiBUtimidNKezKy0Q"/>
+</div>
+</div>
+<div class="lg:w-3/5">
+<span class="font-label-caps text-label-caps text-burnt-orange mb-6 block uppercase">Now Available Worldwide</span>
+<h2 class="font-headline-lg text-headline-lg mb-6">Small Actions: Leading Your Career to Big Success</h2>
+<h3 class="font-headline-md text-secondary mb-6 italic">The Blueprints of Modern Success</h3>
+<p class="font-body-lg text-body-lg text-secondary mb-8">I published "Small Actions" to help achieve success at work and in life. It distills decades of high-stakes experience into actionable wisdom for professionals at every level.</p>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+<a class="px-8 py-4 bg-slate-charcoal text-white text-center font-bold rounded hover:bg-burnt-orange transition-colors" href="https://www.amazon.com/gp/aw/d/B09J8SKCVJ">English Version</a>
+<a class="px-8 py-4 border border-slate-charcoal text-slate-charcoal text-center font-bold rounded hover:bg-slate-charcoal hover:text-white transition-all" href="https://www.eslite.com/product/10012119292682476561001">繁體中文版</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Media Section -->
+<section class="py-section-gap bg-surface" id="media">
+<div class="max-w-[1200px] mx-auto px-gutter">
+<div class="text-center mb-20 reveal">
+<span class="font-label-caps text-label-caps text-burnt-orange mb-4 block">MEDIA COVERAGE</span>
+<h2 class="font-headline-lg text-headline-lg">Global Recognition</h2>
+</div>
+<div class="grid md:grid-cols-3 gap-8">
+<!-- SCMP -->
+<div class="bg-paper-white p-8 rounded border border-surface-container-high hover:shadow-xl transition-all h-full flex flex-col reveal"><div class="mb-6 h-12 w-auto flex items-center"><img alt="South China Morning Post Logo" class="h-full object-contain filter grayscale opacity-80 hover:grayscale-0 transition-all" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCT16dJ38NJDg-ENvx2TiKvtK0-QRtsRPzOjgMiQ6e-N9awXoRrTtw4g4yueFHnwf80MbpMJwYMnykbolbWsKIQy4YpU9jM3xBE6EZzzK_CAYKVkQ5BwisHu26oLUbynF6D4nsnZqhvV6czHQHdLcBhKBvI10jsO-R-oI4DJhPNflc_jSZAmzUrDcOoQ6HpDLTC-1q_WXemHeZVNfVzye8IZPjBNNPMXk8BquvEAk446gknUQfMCXIyh24W5XTrceg0Rcjsjoj_0w"/></div>
+<div class="mb-6 h-8 overflow-hidden">
+<span class="font-bold text-lg">South China Morning Post</span>
+</div>
+<p class="font-body-md text-secondary italic mb-8 flex-grow">"How an engineering nerd with stage fright became a TedX speaker, teacher and career coach – a Singapore story of constant improvement"</p>
+<div class="flex justify-between items-center">
+<p class="font-label-caps text-label-caps text-burnt-orange">Feb 2022</p>
+</div>
+</div>
+<!-- ServiceNow -->
+<div class="bg-paper-white p-8 rounded border border-surface-container-high hover:shadow-xl transition-all h-full flex flex-col reveal reveal-delay-1"><div class="mb-6 h-12 w-auto flex items-center"><img alt="ServiceNow Logo" class="h-full object-contain filter grayscale opacity-80 hover:grayscale-0 transition-all" src="https://lh3.googleusercontent.com/aida-public/AB6AXuATFV4tWLMnmw18wj6wM6lpsBZB_ay4koKPOx8z7QvFYHcZz9ommT87MnBaAtl7dmV4rcxTe6PuyzOjAqzDUblKmthEPBotcsc9OFl36CmkiVoLeSDJVSrNeax_NkKWzZtqfOcUpZ_NCnKiwzS9LfNjvYhvstRSA6eWykc4HA4IDS8p52vBvIYRnjlSoaJSww1PrW2LoMTbpaxS1xA9NDm4pQmzyKn5Rhr7BUTrnKugNDPWURitvAKrm-zYvII0SkIsdttsXvd9Uw"/></div>
+<div class="mb-6 h-8 overflow-hidden">
+<span class="font-bold text-lg">ServiceNow</span>
+</div>
+<p class="font-body-md text-secondary italic mb-8 flex-grow">"From banking to teaching to sharing career advice with millions, Eric Sim is no stranger to upskilling and professional development. His advice: start small, start now, stay curious."</p>
+<div class="flex justify-between items-center">
+<p class="font-label-caps text-label-caps text-burnt-orange">Mar 2022</p>
+</div>
+</div>
+<!-- CFA Institute / Citi context image reused for high-fidelity look -->
+<div class="bg-paper-white p-8 rounded border border-surface-container-high hover:shadow-xl transition-all h-full flex flex-col reveal reveal-delay-2">
+<div class="mb-6 h-12 w-auto flex items-center"><img alt="CFA Institute Logo" class="h-full object-contain filter grayscale opacity-80 hover:grayscale-0 transition-all" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAolrMYoMFEErPFnHKMGonWo8CfTEq9BpYP3rprAizJpyag3DAnXLe0yypGUVcmPYkSmgtg9Mzya1dZtlB7772NLhSjStqUW8snK1Xn4X6RCUIBPNcYHDUujeEBIrrU_7uQ_4elz_XP3tRZm-lIsSk47hIbrBIgmUbgWFgpJ7BA-uLoSkHW82V3Z2kqxvK6P1z7CGC_TGSJuU-WvXq-nzyk-U3drUaY0rhlTOG5D27za5PscpNtK2aXvP5Z_FULPlQY9ohKThH3hA"/></div>
+<div class="mb-4 h-8 overflow-hidden">
+<span class="font-bold text-lg">CFA Institute</span>
+</div>
+<p class="font-body-md text-secondary italic mb-6 flex-grow">"Eric Sim, CFA, does not have a “neat” career trajectory. His professional path has had more than its share of forks, pivots, failures, and rebirths..."</p>
+<p class="font-label-caps text-label-caps text-burnt-orange uppercase">Aug 2021</p>
+</div>
+</div>
+</div>
+</section>
+<!-- LinkedIn Section -->
+<section class="py-section-gap bg-paper-white" id="linkedin">
+<div class="max-w-[1200px] mx-auto px-gutter grid lg:grid-cols-2 gap-16 items-center">
+<div class="order-2 lg:order-1 reveal-left">
+<div class="relative">
+<img alt="Eric Sim Speaking Engagement" class="rounded shadow-xl w-full" src="https://lh3.googleusercontent.com/aida/ADBb0ugoRV64-7Vp1O7pW2EEtRTZkjwhDNMMyoqo59k1LzOvcEtHUMr-PYq012urtLNxbGZvRQ7Wg83o2CCwa3CmBv6E2UP3LbEYFwMxMgodRDROz5g24bxPBuKJwAffwoq-1UHtS9MP9j9TFnDqtIzhEmYkBHKd2ybpUORWZ9NkWaNySqcNfGAKlcVp9ruCJ6xA0G1HJnQ1bn954dHdNNU8ALXqZ92GxdQwDnQUee-lo8r8gJJfnoIy8zRzUQ"/>
+<div class="absolute -bottom-8 -right-8 w-64 h-64 bg-burnt-orange/5 rounded-full -z-10"></div>
+</div>
+</div>
+<div class="order-1 lg:order-2 stagger-in visible">
+<span class="font-label-caps text-label-caps text-burnt-orange mb-4 block">GLOBAL COMMUNITY</span>
+<h2 class="font-headline-lg text-headline-lg mb-8">LinkedIn has changed my life, it can change yours too.</h2>
+<p class="font-body-lg text-body-lg text-secondary mb-10">Currently, I write about career and life skills for more than two million followers on LinkedIn. If you like to build your online presence and expand your network, feel free to engage with my community.</p>
+<a class="inline-flex items-center gap-4 px-8 py-4 bg-slate-charcoal text-white font-bold rounded hover:bg-burnt-orange transition-all" href="https://www.linkedin.com/in/simeric/">
+                    Connect on LinkedIn <span class="material-symbols-outlined">link</span>
+</a>
+</div>
+</div>
+</section>
+<!-- Book Events Section -->
+<section class="relative py-section-gap overflow-hidden text-white">
+<div class="absolute inset-0 z-0">
+<img alt="Book Events Background" class="w-full h-full object-cover brightness-[0.3]" src="https://lh3.googleusercontent.com/aida/ADBb0uj_rpOO0XBSxvx-5H0VX8_yD2H7Di_Qdw3JGxPkpJAe2VmS8NIFZV8u2Ho5cw9Nvnb6n_tO1ialIMeOe7Oh9EQjgJhW55CTWohNxo1W6LObul-vTHwyuaaJLAKdk-4IA-5IZycmNOfioe43UAIM4A2ntUBfru5FwG_b4uIu7rU81OjqUUHcTTjfx80ILEG3XpWgcXmXOe2xxxKzDoRiqOREkPOFFI068xR-H00ZcsCBTZXRMuaujn_X"/>
+</div>
+<div class="max-w-[1200px] mx-auto px-gutter relative z-10 text-center">
+<span class="font-label-caps text-label-caps text-burnt-orange mb-6 block reveal">GLOBAL IMPACT</span>
+<h2 class="font-headline-lg text-headline-lg mb-12 reveal reveal-delay-1">Book Events Around the World</h2>
+<div class="flex flex-wrap justify-center gap-x-12 gap-y-8 font-headline-md text-[24px] reveal reveal-delay-2">
+<span class="">Hong Kong</span>
+<span class="">Singapore</span>
+<span class="">Beijing</span>
+<span class="">Shanghai</span>
+<span class="">Taipei</span>
+<span class="">Mumbai</span>
+<span class="">London</span>
+<span class="">Harvard</span>
+</div>
+</div>
+</section>
+<!-- Book Reviews Section -->
+<section class="py-section-gap bg-paper-white overflow-hidden">
+<div class="max-w-[1200px] mx-auto px-gutter">
+<div class="text-center mb-20 reveal">
+<span class="font-label-caps text-label-caps text-burnt-orange mb-4 block uppercase">Book Reviews</span>
+<h2 class="font-headline-lg text-headline-lg">What Readers Are Saying</h2>
+</div>
+</div>
+<!-- Carousel viewport -->
+<div class="reviews-carousel max-w-[1200px] mx-auto px-gutter" id="reviews-carousel">
+  <div class="reviews-track" id="reviews-track">
+    <!-- Reviews duplicated 3× for infinite feel -->
+    <!-- set 1 -->
+    <div class="review-slide"><div class="p-8 bg-surface border border-surface-container-high rounded h-full">
+      <p class="font-body-md text-secondary italic mb-6 leading-relaxed">"I quickly found that Small Actions was so rich in content and actionable steps that I finished reading it quite quickly because it immediately captured my attention and I didn't want to put it down."</p>
+      <div class="flex items-center gap-4"><div class="w-10 h-10 bg-slate-charcoal rounded-full flex items-center justify-center text-white text-xs font-bold">CS</div><div><p class="font-bold text-sm">Chris Saundle</p><p class="text-[10px] uppercase text-muted-grey">Chicago</p></div></div>
+    </div></div>
+    <div class="review-slide"><div class="p-8 bg-surface border border-surface-container-high rounded h-full">
+      <p class="font-body-md text-secondary italic mb-6 leading-relaxed">"I have found that the advice throughout has given me a lot to reflect on... I believe the advice will remain relevant and help me refocus as I grow in my profession."</p>
+      <div class="flex items-center gap-4"><div class="w-10 h-10 bg-slate-charcoal rounded-full flex items-center justify-center text-white text-xs font-bold">BR</div><div><p class="font-bold text-sm">Benjamin Redhead</p><p class="text-[10px] uppercase text-muted-grey">United Kingdom</p></div></div>
+    </div></div>
+    <div class="review-slide"><div class="p-8 bg-surface border border-surface-container-high rounded h-full">
+      <p class="font-body-md text-secondary italic mb-6 leading-relaxed">"It has great tips, not just for beginners but also for senior professionals... The importance of building a consistent personality across all social media resonated the most with me."</p>
+      <div class="flex items-center gap-4"><div class="w-10 h-10 bg-slate-charcoal rounded-full flex items-center justify-center text-white text-xs font-bold">AK</div><div><p class="font-bold text-sm">Arbnora Kllokoqi</p><p class="text-[10px] uppercase text-muted-grey">Germany</p></div></div>
+    </div></div>
+    <div class="review-slide"><div class="p-8 bg-surface border border-surface-container-high rounded h-full">
+      <p class="font-body-md text-secondary italic mb-6 leading-relaxed">"Sim masterfully weaves together a canvas of his observations about mindsets, skills, and behaviors that are important to every professional. Small Actions is a must read."</p>
+      <div class="flex items-center gap-4"><div class="w-10 h-10 bg-slate-charcoal rounded-full flex items-center justify-center text-white text-xs font-bold">FK</div><div><p class="font-bold text-sm">Frank Koo</p><p class="text-[10px] uppercase text-muted-grey">Singapore</p></div></div>
+    </div></div>
+    <!-- set 2 (clone) -->
+    <div class="review-slide"><div class="p-8 bg-surface border border-surface-container-high rounded h-full">
+      <p class="font-body-md text-secondary italic mb-6 leading-relaxed">"I quickly found that Small Actions was so rich in content and actionable steps that I finished reading it quite quickly because it immediately captured my attention and I didn't want to put it down."</p>
+      <div class="flex items-center gap-4"><div class="w-10 h-10 bg-slate-charcoal rounded-full flex items-center justify-center text-white text-xs font-bold">CS</div><div><p class="font-bold text-sm">Chris Saundle</p><p class="text-[10px] uppercase text-muted-grey">Chicago</p></div></div>
+    </div></div>
+    <div class="review-slide"><div class="p-8 bg-surface border border-surface-container-high rounded h-full">
+      <p class="font-body-md text-secondary italic mb-6 leading-relaxed">"I have found that the advice throughout has given me a lot to reflect on... I believe the advice will remain relevant and help me refocus as I grow in my profession."</p>
+      <div class="flex items-center gap-4"><div class="w-10 h-10 bg-slate-charcoal rounded-full flex items-center justify-center text-white text-xs font-bold">BR</div><div><p class="font-bold text-sm">Benjamin Redhead</p><p class="text-[10px] uppercase text-muted-grey">United Kingdom</p></div></div>
+    </div></div>
+    <div class="review-slide"><div class="p-8 bg-surface border border-surface-container-high rounded h-full">
+      <p class="font-body-md text-secondary italic mb-6 leading-relaxed">"It has great tips, not just for beginners but also for senior professionals... The importance of building a consistent personality across all social media resonated the most with me."</p>
+      <div class="flex items-center gap-4"><div class="w-10 h-10 bg-slate-charcoal rounded-full flex items-center justify-center text-white text-xs font-bold">AK</div><div><p class="font-bold text-sm">Arbnora Kllokoqi</p><p class="text-[10px] uppercase text-muted-grey">Germany</p></div></div>
+    </div></div>
+    <div class="review-slide"><div class="p-8 bg-surface border border-surface-container-high rounded h-full">
+      <p class="font-body-md text-secondary italic mb-6 leading-relaxed">"Sim masterfully weaves together a canvas of his observations about mindsets, skills, and behaviors that are important to every professional. Small Actions is a must read."</p>
+      <div class="flex items-center gap-4"><div class="w-10 h-10 bg-slate-charcoal rounded-full flex items-center justify-center text-white text-xs font-bold">FK</div><div><p class="font-bold text-sm">Frank Koo</p><p class="text-[10px] uppercase text-muted-grey">Singapore</p></div></div>
+    </div></div>
+  </div>
+</div>
+<!-- Controls -->
+<div class="flex items-center justify-center gap-6 mt-10">
+  <button id="rev-prev" class="w-10 h-10 rounded-full border border-slate-charcoal flex items-center justify-center hover:bg-slate-charcoal hover:text-white transition-all">
+    <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+  </button>
+  <div id="rev-dots" class="flex gap-2"></div>
+  <button id="rev-next" class="w-10 h-10 rounded-full border border-slate-charcoal flex items-center justify-center hover:bg-slate-charcoal hover:text-white transition-all">
+    <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+  </button>
+</div>
+</section>
+<!-- Speaking Section -->
+<section class="py-section-gap bg-slate-charcoal text-paper-white" id="speaking">
+<div class="max-w-[800px] mx-auto px-gutter text-center reveal">
+<span class="font-label-caps text-label-caps text-burnt-orange mb-4 block">SPEAKING</span>
+<h2 class="font-headline-lg text-headline-lg mb-8">Professional Keynotes</h2>
+<p class="font-body-lg text-body-lg text-secondary-fixed-dim mb-12">I speak mostly on career skills, dealing with setbacks, personal branding, thought leadership and "Zero to One Million Followers".</p>
+<a class="inline-flex items-center gap-2 px-10 py-4 bg-burnt-orange text-white font-bold rounded shadow-lg hover:brightness-110 transition-all" href="mailto:info@iol.life">
+                Engage Me to Speak <span class="material-symbols-outlined">mail</span>
+</a>
+</div>
+</section>
+<!-- About Section / Lower Eric Image -->
+<section class="py-section-gap bg-surface" id="about">
+<div class="max-w-[1200px] mx-auto px-gutter grid lg:grid-cols-2 gap-16 items-center">
+<div class="reveal-left">
+<span class="font-label-caps text-label-caps text-burnt-orange mb-4 block">THE MISSION</span>
+<h2 class="font-headline-lg text-headline-lg mb-8">Empowering The Next Generation</h2>
+<p class="font-body-lg text-body-lg text-secondary mb-6">Through the Institute of Life, I share the skills that aren't taught in school but are essential for career longevity and fulfillment.</p>
+<p class="font-body-lg text-body-lg text-secondary mb-10">Whether through coaching, keynotes, or my writing, my goal is to provide the blueprints for modern professional success.</p>
+</div>
+<div class="relative reveal-right">
+<img alt="Eric Sim with community" class="rounded shadow-2xl w-full object-cover" src="https://lh3.googleusercontent.com/aida/ADBb0uiBB3JqBkbIm3vCLtUuU1cK20KgD5OYios0GFl4meE5fH7-fZ1cgbvHJyc36ngWMAqvgnP_7DVXpLjvREaXWzHFNaFSQBsxwOXfaqNQtC49cn-5J7mmwIK_5r6TBS69a0pHYJezbIpif5LI7_dXJmIt5-sm1m9DIjAc1tGvKxcVSA6ZQjHGtCBoKsaMKU1MH1oVD6Est0fBlRsXyZ6hkgldg5cF4qHJzfK0yKJ8SGp_Yg9Pq8IFGbya"/>
+<div class="absolute -top-4 -left-4 w-24 h-24 border-t-4 border-l-4 border-burnt-orange"></div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="w-full py-section-gap bg-slate-charcoal text-paper-white border-t border-white/10" id="contact"><div class="max-w-[1200px] mx-auto px-gutter">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-20">
+<!-- Brand Anchor -->
+<div class="col-span-1">
+<a class="font-headline-md text-headline-md text-paper-white block mb-6" href="#">ERIC SIM</a>
+<p class="text-secondary-fixed-dim max-w-xs font-body-md">
+                Empowering professionals worldwide with actionable wisdom, elite coaching, and strategic branding.
+            </p>
+</div>
+<!-- Column 1: Social Media -->
+<div>
+<h5 class="font-headline-md text-[20px] text-burnt-orange mb-8">Social Media</h5>
+<ul class="space-y-4 font-body-md">
+<li><a class="flex items-center gap-3 text-secondary-fixed-dim hover:text-white transition-colors" href="https://www.linkedin.com/in/simeric/">LinkedIn</a></li>
+<li><a class="flex items-center gap-3 text-secondary-fixed-dim hover:text-white transition-colors" href="https://www.facebook.com/ericsim.iol">Facebook</a></li>
+<li><a class="flex items-center gap-3 text-secondary-fixed-dim hover:text-white transition-colors" href="https://www.instagram.com/instituteoflife/">Instagram</a></li>
+</ul>
+</div>
+<!-- Column 2: Buy Book -->
+<div>
+<h5 class="font-headline-md text-[20px] text-burnt-orange mb-8">Buy Book</h5>
+<ul class="space-y-4 font-body-md">
+<li><a class="text-secondary-fixed-dim hover:text-white transition-colors" href="https://www.amazon.com/gp/aw/d/B09J8SKCVJ">English Version</a></li>
+<li><a class="text-secondary-fixed-dim hover:text-white transition-colors" href="#">English for India market</a></li>
+<li><a class="text-secondary-fixed-dim hover:text-white transition-colors" href="https://www.eslite.com/product/10012119292682476561001">繁體中文版</a></li>
+<li><a class="text-secondary-fixed-dim hover:text-white transition-colors" href="#">简体中文版</a></li>
+</ul>
+</div>
+<!-- Column 3: Contact -->
+<div>
+<h5 class="font-headline-md text-[20px] text-burnt-orange mb-8">Contact</h5>
+<ul class="space-y-4 font-body-md">
+<li><a class="text-secondary-fixed-dim hover:text-white transition-colors" href="mailto:eric.sim@iol.life">eric.sim@iol.life</a></li>
+<li class="text-secondary-fixed-dim">Institute of Life</li>
+</ul>
+</div>
+</div>
+<!-- Bottom Bar -->
+<div class="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center text-secondary-fixed-dim text-[11px] uppercase tracking-widest">
+<p>© 2024 Eric Sim. All rights reserved.</p>
+<div class="flex gap-8 mt-4 md:mt-0">
+<a class="hover:text-white transition-colors" href="#">Privacy</a>
+<a class="hover:text-white transition-colors" href="#">Terms</a>
+</div>
+</div>
+</div></footer>
+<!-- Scroll to top FAB -->
+<button class="fixed bottom-8 right-8 w-12 h-12 bg-burnt-orange text-white rounded-full flex items-center justify-center shadow-xl hover:-translate-y-2 transition-all z-40" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+<span class="material-symbols-outlined">arrow_upward</span>
+</button>
+<script>
+        // Scroll reveal
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.stagger-in, .reveal, .reveal-left, .reveal-right').forEach(el => {
+            revealObserver.observe(el);
+        });
+
+        // Navigation scroll behavior
+        const nav = document.getElementById('top-nav');
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 100) {
+                nav.classList.add('h-16', 'shadow-md');
+                nav.classList.remove('h-20');
+            } else {
+                nav.classList.add('h-20');
+                nav.classList.remove('h-16', 'shadow-md');
+            }
+        });
+
+        // Reviews infinite carousel
+        (function() {
+            const track = document.getElementById('reviews-track');
+            const dotsContainer = document.getElementById('rev-dots');
+            if (!track) return;
+
+            const totalReal = 4; // real reviews
+            let current = 0; // 0-indexed within real set
+            let isAnimating = false;
+
+            // Build dots
+            for (let i = 0; i < totalReal; i++) {
+                const d = document.createElement('button');
+                d.className = 'w-2 h-2 rounded-full bg-surface-dim transition-all';
+                d.addEventListener('click', () => goTo(i));
+                dotsContainer.appendChild(d);
+            }
+
+            function slidesVisible() {
+                return window.innerWidth < 768 ? 1 : 2;
+            }
+
+            function slideWidth() {
+                const carousel = document.getElementById('reviews-carousel');
+                return carousel.offsetWidth / slidesVisible();
+            }
+
+            function updateDots() {
+                [...dotsContainer.children].forEach((d, i) => {
+                    d.className = i === current
+                        ? 'w-6 h-2 rounded-full bg-burnt-orange transition-all'
+                        : 'w-2 h-2 rounded-full bg-surface-dim transition-all';
+                });
+            }
+
+            function goTo(index, animate = true) {
+                if (isAnimating) return;
+                isAnimating = true;
+                current = ((index % totalReal) + totalReal) % totalReal;
+                track.style.transition = animate ? 'transform 0.6s cubic-bezier(0.16,1,0.3,1)' : 'none';
+                track.style.transform = `translateX(-${current * slideWidth()}px)`;
+                updateDots();
+                setTimeout(() => { isAnimating = false; }, animate ? 650 : 0);
+            }
+
+            document.getElementById('rev-prev').addEventListener('click', () => goTo(current - 1));
+            document.getElementById('rev-next').addEventListener('click', () => goTo(current + 1));
+
+            // Auto-advance
+            let autoTimer = setInterval(() => goTo(current + 1), 4500);
+            track.parentElement.addEventListener('mouseenter', () => clearInterval(autoTimer));
+            track.parentElement.addEventListener('mouseleave', () => {
+                autoTimer = setInterval(() => goTo(current + 1), 4500);
+            });
+
+            // Swipe support
+            let touchStartX = 0;
+            track.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
+            track.addEventListener('touchend', e => {
+                const dx = touchStartX - e.changedTouches[0].clientX;
+                if (Math.abs(dx) > 50) goTo(current + (dx > 0 ? 1 : -1));
+            });
+
+            window.addEventListener('resize', () => goTo(current, false));
+
+            goTo(0, false);
+        })();
+    </script>
+</body></html>
